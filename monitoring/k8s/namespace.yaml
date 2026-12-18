@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: monitoring
+  labels:
+    # node-exporter and Promtail read host files (/proc, /sys, /var/log/pods), which needs "privileged"
+    pod-security.kubernetes.io/enforce: privileged

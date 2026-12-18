@@ -1,0 +1,113 @@
+# AgriSphere web app (Flutter build on nginx): 2 replicas. The NodePort Service opens it on
+# port 30080 of the node; the Cloudflare tunnel (tunnel.yaml) gives the public https URL.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: agrisphere-web
+  labels:
+    app.kubernetes.io/name: agrisphere-web
+    app.kubernetes.io/component: web
+spec:
+  replicas: 2
+  revisionHistoryLimit: 5
+  minReadySeconds: 5
+  # the first deploy on a new cluster downloads the whole image; later ones only the changed layer
+  progressDeadlineSeconds: 3600
+  strategy:
+    type: RollingUpdate
+    rollingUpdate:
+      maxSurge: 1
+      maxUnavailable: 0
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: agrisphere-web
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: agrisphere-web
+        app.kubernetes.io/component: web
+    spec:
+      automountServiceAccountToken: false
+      # made by scripts/deploy.ps1 from the deploy job's own token, so private GHCR packages pull too
+      imagePullSecrets:
+        - name: ghcr-pull
+      terminationGracePeriodSeconds: 30
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 101
+        runAsGroup: 101
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: web
+          image: agrisphere-web # kustomize turns this into ghcr.io/<owner>/agrisphere-web:<sha>
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+          env:
+            - name: API_UPSTREAM
+              valueFrom:
+                configMapKeyRef:
+                  name: agrisphere-config
+                  key: API_UPSTREAM
+          readinessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            periodSeconds: 5
+            failureThreshold: 2
+          livenessProbe:
+            httpGet:
+              path: /healthz
+              port: http
+            initialDelaySeconds: 5
+            periodSeconds: 10
+            failureThreshold: 3
+          lifecycle:
+            preStop:
+              sleep:
+                seconds: 5
+          resources:
+            requests:
+              cpu: 20m
+              memory: 32Mi
+            limits:
+              cpu: 500m
+              memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities:
+              drop: ["ALL"]
+          volumeMounts:
+            # nginx writes its config (from the template), cache and pid file here
+            - name: conf
+              mountPath: /etc/nginx/conf.d
+            - name: cache
+              mountPath: /var/cache/nginx
+            - name: tmp
+              mountPath: /tmp
+      volumes:
+        - name: conf
+          emptyDir: {}
+        - name: cache
+          emptyDir: {}
+        - name: tmp
+          emptyDir: {}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: agrisphere-web
+  labels:
+    app.kubernetes.io/name: agrisphere-web
+spec:
+  type: NodePort
+  selector:
+    app.kubernetes.io/name: agrisphere-web
+  ports:
+    - name: http
+      port: 80
+      targetPort: http
+      nodePort: 30080

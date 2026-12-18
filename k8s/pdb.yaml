@@ -1,0 +1,20 @@
+# Keep at least one API pod and one web pod running during voluntary disruptions (node drain).
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: agrisphere-api
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: agrisphere-api
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: agrisphere-web
+spec:
+  minAvailable: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: agrisphere-web

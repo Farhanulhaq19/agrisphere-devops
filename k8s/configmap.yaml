@@ -1,0 +1,19 @@
+# Plain settings for the API and the web server. Credentials live in the Secret "agrisphere-secrets".
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: agrisphere-config
+data:
+  PORT: "5000"
+  NODE_ENV: production
+  CORS_ORIGIN: "*"
+  # no mail server in the demo cluster: sign-up codes are shown on screen instead of emailed
+  DEV_MODE: "true"
+  # crops, machines and warehouses for browsing on the first request
+  SEED_DEMO_DATA: "true"
+  # built-in farming guide for the chatbot (no external model service in the cluster)
+  AI_PROVIDER: offline
+  # GET /api/test-error returns HTTP 500, used to show the 5xx panel and alert in the demo
+  ALLOW_TEST_ERRORS: "true"
+  # where nginx forwards /api, /socket.io, /uploads, /stock, /health and /metrics
+  API_UPSTREAM: agrisphere-api.agrisphere.svc.cluster.local:5000

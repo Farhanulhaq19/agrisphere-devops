@@ -1,0 +1,4 @@
+# actionlint settings: "minikube" is the label of the self-hosted runner that deploys to the cluster.
+self-hosted-runner:
+  labels:
+    - minikube

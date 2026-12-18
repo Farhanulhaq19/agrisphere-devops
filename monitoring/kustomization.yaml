@@ -1,0 +1,44 @@
+# Monitoring stack:  kubectl apply -k monitoring
+# Prometheus + node-exporter + kube-state-metrics (metrics), Loki + Promtail (logs) and Grafana
+# (dashboard + alert rules). The ConfigMaps below are built straight from the files in this folder,
+# so the committed dashboard JSON and alert rules are exactly what runs in the cluster.
+# The Secret "grafana-admin" (key: password) is created by scripts/deploy.ps1.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: monitoring
+labels:
+  - pairs:
+      app.kubernetes.io/part-of: agrisphere-monitoring
+    includeSelectors: false
+resources:
+  - k8s/namespace.yaml
+  - k8s/prometheus.yaml
+  - k8s/node-exporter.yaml
+  - k8s/kube-state-metrics.yaml
+  - k8s/loki.yaml
+  - k8s/promtail.yaml
+  - k8s/grafana.yaml
+  - k8s/grafana-tunnel.yaml
+configMapGenerator:
+  - name: prometheus-config
+    files:
+      - prometheus.yml=prometheus/prometheus.yml
+      - alert-rules.yml=prometheus/alert-rules.yml
+  - name: loki-config
+    files:
+      - loki.yml=loki/loki-config.yml
+  - name: promtail-config
+    files:
+      - promtail.yml=promtail/promtail-config.yml
+  - name: grafana-datasources
+    files:
+      - datasources.yml=grafana/provisioning/datasources/datasources.yml
+  - name: grafana-dashboard-providers
+    files:
+      - dashboards.yml=grafana/provisioning/dashboards/dashboards.yml
+  - name: grafana-alerting
+    files:
+      - alert-rules.yml=grafana/provisioning/alerting/alert-rules.yml
+  - name: grafana-dashboards
+    files:
+      - agrisphere-overview.json=grafana/dashboards/agrisphere-overview.json

@@ -1,0 +1,41 @@
+# ---- dependencies and build output
+node_modules/
+build/
+coverage/
+.dart_tool/
+.flutter-plugins
+.flutter-plugins-dependencies
+*.log
+*.tar
+*.tgz
+
+# ---- secrets and local settings (only the *.example files are committed)
+.env
+.env.*
+!.env.example
+secret.yaml
+*.secret.yaml
+*.jks
+*.keystore
+key.properties
+google-services.json
+GoogleService-Info.plist
+firebase-service-account*.json
+*.pem
+*.key
+*.p12
+
+# ---- user uploads and mobile builds
+uploads/
+*.apk
+*.aab
+
+# ---- self-hosted runner files, if it is unpacked inside the repo by mistake
+actions-runner/
+
+# ---- editors and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db

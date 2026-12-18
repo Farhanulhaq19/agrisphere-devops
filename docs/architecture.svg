@@ -1,0 +1,162 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 790" width="1280" height="790" font-family="Segoe UI, Helvetica, Arial, sans-serif">
+  <title>AgriSphere: GitHub, CI/CD pipeline, registry, Kubernetes cluster and monitoring</title>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#37474f"/>
+    </marker>
+    <style>
+      .h { font-size: 14px; font-weight: 600; fill: #1b2631; }
+      .t { font-size: 12px; fill: #2c3e50; }
+      .s { font-size: 10.5px; fill: #455a64; }
+      .m { font-size: 11px; fill: #2c3e50; font-family: Consolas, Menlo, monospace; }
+      .box { fill: #ffffff; stroke: #607d8b; stroke-width: 1.2; }
+      .line { stroke: #37474f; stroke-width: 1.4; fill: none; }
+      .dash { stroke: #37474f; stroke-width: 1.2; fill: none; stroke-dasharray: 5 4; }
+    </style>
+  </defs>
+
+  <rect x="0" y="0" width="1280" height="790" fill="#ffffff"/>
+  <text x="20" y="32" style="font-size:19px;font-weight:700;fill:#1b2631">AgriSphere: from a pull request to the live site</text>
+
+  <!-- developer and GitHub -->
+  <rect class="box" x="20" y="80" width="140" height="64" rx="8"/>
+  <text class="h" x="90" y="107" text-anchor="middle">Developer</text>
+  <text class="s" x="90" y="127" text-anchor="middle">feature branch</text>
+
+  <rect x="200" y="60" width="220" height="110" rx="8" fill="#f5f5f5" stroke="#424242" stroke-width="1.2"/>
+  <text class="h" x="310" y="84" text-anchor="middle">GitHub repository</text>
+  <text class="t" x="310" y="106" text-anchor="middle">pull request + review</text>
+  <text class="t" x="310" y="126" text-anchor="middle">branch protection on main</text>
+  <text class="t" x="310" y="146" text-anchor="middle">repository secrets</text>
+  <line class="line" x1="160" y1="112" x2="198" y2="112" marker-end="url(#arrow)"/>
+
+  <!-- GitHub Actions -->
+  <rect x="440" y="50" width="630" height="135" rx="10" fill="#e8f1fb" stroke="#1e6fd9" stroke-width="1.4"/>
+  <text class="h" x="455" y="72">GitHub Actions on GitHub-hosted runners  (.github/workflows/cicd.yml)</text>
+  <g>
+    <rect class="box" x="455" y="96" width="106" height="56" rx="6" stroke="#1e6fd9"/>
+    <text class="h" x="508" y="119" text-anchor="middle">1 Lint</text>
+    <text class="s" x="508" y="138" text-anchor="middle">code, Docker, k8s</text>
+    <rect class="box" x="577" y="96" width="106" height="56" rx="6" stroke="#1e6fd9"/>
+    <text class="h" x="630" y="119" text-anchor="middle">2 Unit tests</text>
+    <text class="s" x="630" y="138" text-anchor="middle">npm + flutter</text>
+    <rect class="box" x="699" y="96" width="106" height="56" rx="6" stroke="#1e6fd9"/>
+    <text class="h" x="752" y="119" text-anchor="middle">3 Build</text>
+    <text class="s" x="752" y="138" text-anchor="middle">api + web images</text>
+    <rect class="box" x="821" y="96" width="106" height="56" rx="6" stroke="#1e6fd9"/>
+    <text class="h" x="874" y="119" text-anchor="middle">4 Trivy scan</text>
+    <text class="s" x="874" y="138" text-anchor="middle">fail on CRITICAL</text>
+    <rect class="box" x="943" y="96" width="106" height="56" rx="6" stroke="#1e6fd9"/>
+    <text class="h" x="996" y="119" text-anchor="middle">5 Push</text>
+    <text class="s" x="996" y="138" text-anchor="middle">sha + latest tags</text>
+    <line class="line" x1="561" y1="124" x2="575" y2="124" marker-end="url(#arrow)"/>
+    <line class="line" x1="683" y1="124" x2="697" y2="124" marker-end="url(#arrow)"/>
+    <line class="line" x1="805" y1="124" x2="819" y2="124" marker-end="url(#arrow)"/>
+    <line class="line" x1="927" y1="124" x2="941" y2="124" marker-end="url(#arrow)"/>
+  </g>
+  <text class="s" x="455" y="174">Pull request: stages 1-4 are the required checks.  Push to main (merge): stages 1-5, then 6 Deploy.</text>
+  <line class="line" x1="420" y1="124" x2="453" y2="124" marker-end="url(#arrow)"/>
+
+  <!-- registry -->
+  <rect x="1100" y="60" width="160" height="110" rx="8" fill="#f3e9fb" stroke="#7b3fb5" stroke-width="1.2"/>
+  <text class="h" x="1180" y="84" text-anchor="middle">GitHub Container</text>
+  <text class="h" x="1180" y="101" text-anchor="middle">Registry (ghcr.io)</text>
+  <text class="m" x="1180" y="123" text-anchor="middle">agrisphere-api</text>
+  <text class="m" x="1180" y="140" text-anchor="middle">agrisphere-web</text>
+  <text class="s" x="1180" y="159" text-anchor="middle">tags: short SHA, latest</text>
+  <line class="line" x1="1049" y1="124" x2="1098" y2="124" marker-end="url(#arrow)"/>
+
+  <!-- laptop -->
+  <rect x="200" y="230" width="1060" height="540" rx="12" fill="#f6faf6" stroke="#2e7d32" stroke-width="1.4" stroke-dasharray="7 4"/>
+  <text class="h" x="215" y="254">Laptop: Docker Desktop</text>
+
+  <line class="line" x1="520" y1="185" x2="402" y2="273" marker-end="url(#arrow)"/>
+  <text class="s" x="490" y="214">6 Deploy job: runs-on [self-hosted, minikube]</text>
+  <line class="line" x1="1180" y1="170" x2="1180" y2="268" marker-end="url(#arrow)"/>
+  <text class="s" x="1188" y="214">image pull</text>
+
+  <rect class="box" x="220" y="275" width="220" height="120" rx="8"/>
+  <text class="h" x="330" y="298" text-anchor="middle">Self-hosted runner</text>
+  <text class="t" x="330" y="319" text-anchor="middle">job "Deploy to Kubernetes"</text>
+  <text class="m" x="330" y="339" text-anchor="middle">scripts/deploy.ps1</text>
+  <text class="s" x="330" y="359" text-anchor="middle">secrets, apply -k, rolling update</text>
+  <text class="s" x="330" y="377" text-anchor="middle">live version check, public URL</text>
+  <line class="line" x1="440" y1="335" x2="468" y2="335" marker-end="url(#arrow)"/>
+
+  <!-- cluster -->
+  <rect x="470" y="270" width="770" height="460" rx="10" fill="#ffffff" stroke="#326ce5" stroke-width="1.6"/>
+  <text class="h" x="485" y="292">minikube Kubernetes cluster (1 node, containerd)</text>
+
+  <!-- namespace agrisphere -->
+  <rect x="490" y="305" width="730" height="190" rx="8" fill="#eef8ee" stroke="#43a047" stroke-width="1.2"/>
+  <text class="h" x="505" y="326">namespace agrisphere  (Pod Security: restricted)</text>
+  <rect class="box" x="505" y="345" width="140" height="100" rx="6"/>
+  <text class="h" x="575" y="372" text-anchor="middle">cloudflared</text>
+  <text class="t" x="575" y="393" text-anchor="middle">quick tunnel</text>
+  <text class="s" x="575" y="412" text-anchor="middle">Deployment x1</text>
+  <rect class="box" x="675" y="345" width="160" height="100" rx="6"/>
+  <text class="h" x="755" y="372" text-anchor="middle">web: nginx</text>
+  <text class="t" x="755" y="393" text-anchor="middle">Deployment x2</text>
+  <text class="s" x="755" y="412" text-anchor="middle">Service NodePort 30080</text>
+  <text class="s" x="755" y="429" text-anchor="middle">Flutter files + /api proxy</text>
+  <rect class="box" x="865" y="345" width="160" height="100" rx="6"/>
+  <text class="h" x="945" y="372" text-anchor="middle">api: Node.js</text>
+  <text class="t" x="945" y="393" text-anchor="middle">Deployment x2</text>
+  <text class="s" x="945" y="412" text-anchor="middle">Service ClusterIP 5000</text>
+  <text class="s" x="945" y="429" text-anchor="middle">/health /ready /metrics</text>
+  <rect class="box" x="1055" y="345" width="150" height="100" rx="6"/>
+  <text class="h" x="1130" y="372" text-anchor="middle">MongoDB 8.0</text>
+  <text class="t" x="1130" y="393" text-anchor="middle">StatefulSet x1</text>
+  <text class="s" x="1130" y="412" text-anchor="middle">2 GiB volume</text>
+  <line class="line" x1="645" y1="395" x2="673" y2="395" marker-end="url(#arrow)"/>
+  <line class="line" x1="835" y1="395" x2="863" y2="395" marker-end="url(#arrow)"/>
+  <line class="line" x1="1025" y1="395" x2="1053" y2="395" marker-end="url(#arrow)"/>
+  <text class="s" x="505" y="478">ConfigMap, Secrets (MONGO_URI, JWT_SECRET), uploads volume, PodDisruptionBudgets, rolling update: maxSurge 1, maxUnavailable 0</text>
+
+  <!-- namespace monitoring -->
+  <rect x="490" y="515" width="730" height="195" rx="8" fill="#fff6ea" stroke="#ef8f00" stroke-width="1.2"/>
+  <text class="h" x="505" y="536">namespace monitoring</text>
+  <rect class="box" x="505" y="552" width="150" height="62" rx="6"/>
+  <text class="h" x="580" y="576" text-anchor="middle">Prometheus</text>
+  <text class="s" x="580" y="595" text-anchor="middle">pods, kubelet, cAdvisor, rules</text>
+  <rect class="box" x="690" y="552" width="170" height="62" rx="6"/>
+  <text class="h" x="775" y="576" text-anchor="middle">Grafana</text>
+  <text class="s" x="775" y="595" text-anchor="middle">dashboard, alert, NodePort 30300</text>
+  <rect class="box" x="895" y="552" width="130" height="62" rx="6"/>
+  <text class="h" x="960" y="576" text-anchor="middle">Loki</text>
+  <text class="s" x="960" y="595" text-anchor="middle">container logs</text>
+  <rect class="box" x="1060" y="552" width="145" height="62" rx="6"/>
+  <text class="h" x="1132" y="576" text-anchor="middle">Promtail</text>
+  <text class="s" x="1132" y="595" text-anchor="middle">DaemonSet, pod logs</text>
+  <rect class="box" x="505" y="635" width="150" height="56" rx="6"/>
+  <text class="h" x="580" y="658" text-anchor="middle">node-exporter</text>
+  <text class="s" x="580" y="676" text-anchor="middle">node CPU, memory, disk</text>
+  <rect class="box" x="690" y="635" width="170" height="56" rx="6"/>
+  <text class="h" x="775" y="658" text-anchor="middle">kube-state-metrics</text>
+  <text class="s" x="775" y="676" text-anchor="middle">Deployments, pods, restarts</text>
+  <rect class="box" x="895" y="635" width="130" height="56" rx="6"/>
+  <text class="h" x="960" y="658" text-anchor="middle">cloudflared</text>
+  <text class="s" x="960" y="676" text-anchor="middle">public Grafana link</text>
+  <line class="line" x1="690" y1="583" x2="657" y2="583" marker-end="url(#arrow)"/>
+  <line class="line" x1="860" y1="583" x2="893" y2="583" marker-end="url(#arrow)"/>
+  <line class="line" x1="1060" y1="583" x2="1027" y2="583" marker-end="url(#arrow)"/>
+  <line class="line" x1="580" y1="614" x2="580" y2="633" marker-end="url(#arrow)"/>
+  <line class="line" x1="640" y1="614" x2="705" y2="633" marker-end="url(#arrow)"/>
+  <line class="line" x1="900" y1="635" x2="840" y2="616" marker-end="url(#arrow)"/>
+  <line class="line" x1="600" y1="552" x2="925" y2="447" marker-end="url(#arrow)"/>
+  <text class="s" x="700" y="506">scrape /metrics</text>
+
+  <!-- users and Cloudflare -->
+  <rect x="20" y="440" width="160" height="80" rx="8" fill="#fff3e0" stroke="#f57c00" stroke-width="1.2"/>
+  <text class="h" x="100" y="466" text-anchor="middle">Cloudflare edge</text>
+  <text class="s" x="100" y="486" text-anchor="middle">https://*.trycloudflare.com</text>
+  <text class="s" x="100" y="504" text-anchor="middle">free quick tunnels</text>
+  <rect class="box" x="20" y="610" width="160" height="70" rx="8"/>
+  <text class="h" x="100" y="638" text-anchor="middle">Users / evaluator</text>
+  <text class="s" x="100" y="658" text-anchor="middle">web browser</text>
+  <line class="line" x1="100" y1="608" x2="100" y2="522" marker-end="url(#arrow)"/>
+  <text class="s" x="108" y="570">HTTPS</text>
+  <line class="line" x1="182" y1="478" x2="503" y2="398" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+  <text class="s" x="245" y="482">outbound tunnel from the cluster</text>
+  <path class="dash" d="M182,512 L190,512 L190,748 L960,748 L960,693" marker-start="url(#arrow)" marker-end="url(#arrow)"/>
+</svg>

@@ -1,0 +1,64 @@
+# Grafana-managed alert rule (Alerting > Alert rules > AgriSphere folder), loaded at start-up.
+# The same rule also exists for Prometheus in monitoring/prometheus/alert-rules.yml.
+apiVersion: 1
+groups:
+  - orgId: 1
+    name: agrisphere-api
+    folder: AgriSphere
+    interval: 1m
+    rules:
+      - uid: agrisphere-high-5xx-rate
+        title: AgriSphere API 5xx error rate above 5% for 2 minutes
+        condition: C
+        data:
+          - refId: A
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: prometheus
+            model:
+              refId: A
+              expr: >-
+                sum(rate(http_requests_total{job="agrisphere-api", route!~"/health|/ready", status_code=~"5.."}[2m]))
+                / sum(rate(http_requests_total{job="agrisphere-api", route!~"/health|/ready"}[2m]))
+              instant: true
+              range: false
+              intervalMs: 15000
+              maxDataPoints: 43200
+          - refId: B
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: __expr__
+            model:
+              refId: B
+              type: reduce
+              expression: A
+              reducer: last
+              settings:
+                mode: dropNN
+          - refId: C
+            relativeTimeRange:
+              from: 300
+              to: 0
+            datasourceUid: __expr__
+            model:
+              refId: C
+              type: threshold
+              expression: B
+              conditions:
+                - evaluator:
+                    type: gt
+                    params: [0.05]
+        noDataState: OK
+        execErrState: Error
+        for: 2m
+        isPaused: false
+        labels:
+          severity: critical
+          service: agrisphere-api
+        annotations:
+          summary: More than 5% of AgriSphere API requests fail with a 5xx status
+          description: "5xx share over the last 2 minutes: {{ humanizePercentage $values.B.Value }}"
+          __dashboardUid__: agrisphere-overview
+          __panelId__: "8"

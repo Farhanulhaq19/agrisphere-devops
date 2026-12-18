@@ -1,0 +1,29 @@
+# Both images are built with the repo root as context (docker build -f docker/<name>.Dockerfile .).
+# Keep the context small and make sure no secret or local build output can end up in an image.
+.git
+.github
+**/node_modules
+**/.env
+**/.env.*
+!**/.env.example
+**/*.jks
+**/*.keystore
+**/key.properties
+**/google-services.json
+**/firebase-service-account*.json
+**/*.log
+src/backend/uploads
+src/backend/test
+src/backend/coverage
+src/test
+src/build/*
+!src/build/web
+src/.dart_tool
+src/.flutter-plugins*
+src/.packages
+build
+docs
+k8s
+monitoring
+scripts
+*.md
