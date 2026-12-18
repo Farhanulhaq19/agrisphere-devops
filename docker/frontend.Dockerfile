@@ -55,6 +55,10 @@ LABEL org.opencontainers.image.title="agrisphere-web" \
 # Kubernetes uses the service's full DNS name; docker compose sets api:5000.
 ENV API_UPSTREAM=agrisphere-api.agrisphere.svc.cluster.local:5000 \
     NGINX_ENTRYPOINT_LOCAL_RESOLVERS=1
+# Patch the OS packages of the base image: the vulnerability scan in the pipeline fails on fixable
+# CRITICAL findings (nginx, brotli-libs), and a base image tag can lag a few days behind the fixes.
+USER root
+RUN apk upgrade --no-cache
 COPY --from=bundle /home/builder/web /usr/share/nginx/html
 COPY docker/nginx/default.conf.template /etc/nginx/templates/default.conf.template
 USER 101
