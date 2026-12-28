@@ -567,7 +567,6 @@ check the URLs with `.\scripts\live-url.ps1`.
 
 | Member | Roll number | Contribution |
 |---|---|---|
-| _Name 1_ | _roll no._ | _e.g. Dockerfiles and Docker Compose_ |
-| _Name 2_ | _roll no._ | _e.g. Kubernetes manifests and rolling updates_ |
-| _Name 3_ | _roll no._ | _e.g. CI/CD pipeline and security scanning_ |
-| _Name 4_ | _roll no._ | _e.g. Prometheus, Loki, Grafana dashboard and alerts_ |
+| Farhan Ul Haq | 55853 | Team member; repository owner |
+| Adeel Abass | 56157 | Team member |
+| Muhammad Amanullah | 55633 | Team member |
